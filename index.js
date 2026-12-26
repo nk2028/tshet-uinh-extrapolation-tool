@@ -160,12 +160,12 @@ const buildTables = (dictionary, tableSpecs) => {
   for (const { name, expression, target } of tableSpecs) {
     const table = new DefaultDict(() => new OrderedSet());
 
-    for (const 音韻地位 of Qieyun.資料.iter音韻地位()) {
-      const { 母, 呼, 等, 重紐, 韻, 聲, 攝 } = 音韻地位; // eslint-disable-line no-unused-vars
+    for (const 音韻地位 of TshetUinh.資料.iter音韻地位()) {
+      const { 母, 呼, 等, 類, 韻, 聲, 攝 } = 音韻地位; // eslint-disable-line no-unused-vars
       const lhs = eval(expression);
       table[lhs]; // initialise dictionary key
 
-      for (const { 字頭, 解釋 } of Qieyun.資料.query音韻地位(音韻地位)) {
+      for (const { 字頭, 解釋 } of TshetUinh.資料.query音韻地位(音韻地位)) {
         for (const 拼音 of dictionary[字頭] || []) {
           const 字音 = `${字頭}${拼音}`;
           table[lhs].add(字音);
